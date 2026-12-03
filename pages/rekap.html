@@ -1,0 +1,34 @@
+<div class="card no-print" style="margin-bottom:1.5rem;">
+    <div class="card-title"><i class="fas fa-print"></i> Rekap Disposisi Tahunan</div>
+    <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:1rem;">Pilih tahun dan rentang nomor disposisi (misal 0001 s/d 0050), lalu cetak. Hasil cetak berupa tabel dengan garis jelas, siap untuk pengarsipan per tahun.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;align-items:end;">
+        <div>
+            <label style="font-weight:600;font-size:0.8rem;">Tahun</label>
+            <select class="form-control" id="rekapTahun" onchange="onRekapTahunChange()"></select>
+        </div>
+        <div>
+            <label style="font-weight:600;font-size:0.8rem;">No. Disposisi dari</label>
+            <input type="number" min="1" class="form-control" id="rekapDari" oninput="renderRekap()">
+        </div>
+        <div>
+            <label style="font-weight:600;font-size:0.8rem;">sampai</label>
+            <input type="number" min="1" class="form-control" id="rekapSampai" oninput="renderRekap()">
+        </div>
+        <div>
+            <label style="font-weight:600;font-size:0.8rem;">Tipe Surat</label>
+            <select class="form-control" id="rekapTipe" onchange="renderRekap()"></select>
+        </div>
+    </div>
+    <div style="display:flex;gap:1.5rem;flex-wrap:wrap;margin:1rem 0;font-size:0.85rem;">
+        <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;"><input type="checkbox" id="rekapHanyaTtd" checked onchange="renderRekap()"> Hanya surat yang sudah didisposisikan (TTD)</label>
+        <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;"><input type="checkbox" id="rekapArsip" checked onchange="renderRekap()"> Sertakan surat yang sudah diarsipkan</label>
+    </div>
+    <div style="display:flex;gap:0.8rem;align-items:center;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="cetakRekap()"><i class="fas fa-print"></i> Cetak Rekap</button>
+        <span id="rekapCount" style="color:var(--text-secondary);font-size:0.85rem;"></span>
+    </div>
+</div>
+
+<div class="card" style="padding:0;overflow:hidden;">
+    <div class="table-responsive" id="rekapPreview"></div>
+</div>

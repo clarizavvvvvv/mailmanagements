@@ -1,0 +1,152 @@
+<!-- ===== EDIT PROFIL ===== -->
+<div class="page-header-premium" style="background:linear-gradient(135deg,#667eea,#764ba2);border-radius:20px 20px 0 0;padding:2rem 2.5rem;color:white;">
+    <div class="header-content" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+        <div style="display:flex;align-items:center;gap:1.2rem;">
+            <div style="width:56px;height:56px;background:rgba(255,255,255,0.2);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;"><i class="fas fa-user-edit"></i></div>
+            <div><h1 style="font-size:1.5rem;font-weight:700;">Edit Profil</h1><p style="opacity:0.8;">Perbarui informasi akun Anda</p></div>
+        </div>
+        <button class="btn-glass" onclick="navigateTo('profile')" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.2);color:white;padding:0.6rem 1.4rem;border-radius:12px;cursor:pointer;"><i class="fas fa-arrow-left"></i> Kembali</button>
+    </div>
+</div>
+
+<div class="form-container-premium" style="background:white;border-radius:0 0 20px 20px;padding:2.5rem;box-shadow:0 20px 60px rgba(102,126,234,0.1);">
+    <!-- Avatar -->
+    <div style="display:flex;align-items:center;gap:2rem;padding-bottom:2rem;border-bottom:2px solid #f0f4fe;margin-bottom:2rem;">
+        <div style="position:relative;width:100px;height:100px;">
+            <img id="editAvatar" src="../assets/images/avatar-default.png" style="width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid #f0f4fe;">
+            <div onclick="uploadAvatar()" style="position:absolute;inset:0;border-radius:50%;background:rgba(0,0,0,0.4);display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;cursor:pointer;opacity:0;transition:all 0.3s ease;">
+                <i class="fas fa-camera" style="font-size:1.5rem;"></i>
+                <span style="font-size:0.7rem;">Ganti Foto</span>
+            </div>
+        </div>
+        <div>
+            <h3 id="editDisplayName" style="font-size:1.2rem;font-weight:700;">Administrator</h3>
+            <span style="background:linear-gradient(135deg,#667eea15,#764ba215);color:#667eea;padding:0.2rem 0.8rem;border-radius:20px;font-size:0.75rem;font-weight:600;"><i class="fas fa-shield-alt"></i> Super Admin</span>
+        </div>
+    </div>
+
+    <form id="editProfileForm" onsubmit="saveEditProfile(event)">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+            <div style="grid-column:1/-1;">
+                <label style="font-weight:600;font-size:0.85rem;"><i class="fas fa-user-circle"></i> Nama Lengkap <span style="color:#f5576c;">*</span></label>
+                <div style="position:relative;background:#f8faff;border:2px solid #e9edf4;border-radius:12px;padding:0.7rem 1rem 0.7rem 2.8rem;">
+                    <i class="fas fa-user" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:#6c7a8a;"></i>
+                    <input type="text" id="editFullName" style="width:100%;border:none;background:transparent;font-size:0.95rem;outline:none;" required>
+                </div>
+            </div>
+            
+            <div>
+                <label style="font-weight:600;font-size:0.85rem;"><i class="fas fa-envelope"></i> Email <span style="color:#f5576c;">*</span></label>
+                <div style="position:relative;background:#f8faff;border:2px solid #e9edf4;border-radius:12px;padding:0.7rem 1rem 0.7rem 2.8rem;">
+                    <i class="fas fa-envelope" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:#6c7a8a;"></i>
+                    <input type="email" id="editEmail" style="width:100%;border:none;background:transparent;font-size:0.95rem;outline:none;" required>
+                </div>
+            </div>
+            
+            <div>
+                <label style="font-weight:600;font-size:0.85rem;"><i class="fas fa-phone"></i> No. Telepon</label>
+                <div style="position:relative;background:#f8faff;border:2px solid #e9edf4;border-radius:12px;padding:0.7rem 1rem 0.7rem 2.8rem;">
+                    <i class="fas fa-phone-alt" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:#6c7a8a;"></i>
+                    <input type="tel" id="editPhone" style="width:100%;border:none;background:transparent;font-size:0.95rem;outline:none;">
+                </div>
+            </div>
+            
+            <div style="grid-column:1/-1;">
+                <label style="font-weight:600;font-size:0.85rem;"><i class="fas fa-user-tag"></i> Username</label>
+                <div style="position:relative;background:#f0f4fe;border:2px solid #dce3ef;border-radius:12px;padding:0.7rem 1rem 0.7rem 2.8rem;">
+                    <i class="fas fa-lock" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:#6c7a8a;"></i>
+                    <input type="text" id="editUsername" disabled value="admin" style="width:100%;border:none;background:transparent;font-size:0.95rem;outline:none;color:#6c7a8a;">
+                    <span style="position:absolute;right:0.8rem;top:50%;transform:translateY(-50%);background:#e9edf4;color:#6c7a8a;padding:0.1rem 0.6rem;border-radius:6px;font-size:0.65rem;font-weight:600;">Tidak dapat diubah</span>
+                </div>
+                <span style="font-size:0.75rem;color:#6c7a8a;"><i class="fas fa-info-circle"></i> Username tidak dapat diubah untuk keamanan akun</span>
+            </div>
+            
+            <div style="grid-column:1/-1;">
+                <label style="font-weight:600;font-size:0.85rem;"><i class="fas fa-home"></i> Alamat</label>
+                <div style="position:relative;background:#f8faff;border:2px solid #e9edf4;border-radius:12px;padding:0.7rem 1rem 0.7rem 2.8rem;">
+                    <i class="fas fa-map-marker-alt" style="position:absolute;left:1rem;top:1.2rem;color:#6c7a8a;"></i>
+                    <textarea id="editAddress" rows="3" style="width:100%;border:none;background:transparent;font-size:0.95rem;outline:none;resize:vertical;font-family:inherit;" placeholder="Masukkan alamat lengkap"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div style="display:flex;gap:1rem;justify-content:flex-end;margin-top:2rem;padding-top:2rem;border-top:2px solid #f0f4fe;">
+            <button type="button" class="btn btn-secondary" onclick="navigateTo('profile')"><i class="fas fa-times"></i> Batal</button>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Simpan Perubahan</button>
+        </div>
+    </form>
+</div>
+
+<script>
+function initEditProfile() {
+    console.log('Init Edit Profile');
+    const user = getCurrentUser();
+    const profile = JSON.parse(localStorage.getItem('adminProfile') || '{}');
+    const avatar = localStorage.getItem('adminAvatar');
+    
+    if (avatar) document.getElementById('editAvatar').src = avatar;
+    document.getElementById('editFullName').value = user?.name || profile.fullName || 'Administrator';
+    document.getElementById('editEmail').value = user?.email || profile.email || 'admin@mailflow.com';
+    document.getElementById('editPhone').value = user?.phone || '';
+    document.getElementById('editAddress').value = user?.address || '';
+    document.getElementById('editDisplayName').textContent = user?.name || profile.fullName || 'Administrator';
+}
+
+function uploadAvatar() {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.onchange = function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('editAvatar').src = e.target.result;
+                localStorage.setItem('adminAvatar', e.target.result);
+                showToast('✅ Foto profil diperbarui!', 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+    };
+    input.click();
+}
+
+function saveEditProfile(event) {
+    event.preventDefault();
+    
+    const fullName = document.getElementById('editFullName').value.trim();
+    const email = document.getElementById('editEmail').value.trim();
+    const phone = document.getElementById('editPhone').value.trim();
+    const address = document.getElementById('editAddress').value.trim();
+    
+    if (!fullName) {
+        showToast('Nama lengkap wajib diisi!', 'error');
+        return;
+    }
+    
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showToast('Email tidak valid!', 'error');
+        return;
+    }
+    
+    const user = getCurrentUser() || {};
+    user.name = fullName;
+    user.email = email;
+    user.phone = phone || user.phone;
+    user.address = address || user.address;
+    localStorage.setItem('userData', JSON.stringify(user));
+    
+    const profile = JSON.parse(localStorage.getItem('adminProfile') || '{}');
+    profile.fullName = fullName;
+    profile.email = email;
+    localStorage.setItem('adminProfile', JSON.stringify(profile));
+    
+    updateUserInfo();
+    showToast('✅ Profil berhasil diperbarui!', 'success');
+    setTimeout(() => navigateTo('profile'), 1200);
+}
+
+if (document.getElementById('editFullName')) {
+    initEditProfile();
+}
+</script>

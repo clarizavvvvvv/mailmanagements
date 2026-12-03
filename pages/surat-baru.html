@@ -1,0 +1,195 @@
+<!-- ===== SURAT BARU ===== -->
+<div class="page-header-premium" style="background:linear-gradient(135deg,#43e97b,#38f9d7);border-radius:20px 20px 0 0;padding:2rem 2.5rem;color:white;">
+    <div class="header-content" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+        <div style="display:flex;align-items:center;gap:1.2rem;">
+            <div style="width:56px;height:56px;background:rgba(255,255,255,0.2);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;"><i class="fas fa-plus-circle"></i></div>
+            <div><h1 style="font-size:1.5rem;font-weight:700;">Surat Baru</h1><p style="opacity:0.8;">Buat dan kirim surat baru</p></div>
+        </div>
+        <button class="btn-glass" onclick="navigateTo('incoming')" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.2);color:white;padding:0.6rem 1.4rem;border-radius:12px;cursor:pointer;"><i class="fas fa-arrow-left"></i> Kembali</button>
+    </div>
+</div>
+
+<div class="form-container-premium" style="background:white;border-radius:0 0 20px 20px;padding:2.5rem;box-shadow:0 20px 60px rgba(102,126,234,0.1);">
+    <form id="newMailForm" onsubmit="return false;">
+        <div class="form-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+            <div>
+                <label style="font-weight:600;font-size:0.85rem;"><i class="fas fa-hashtag"></i> Nomor Surat</label>
+                <div style="position:relative;background:#f0f4fe;border:2px solid #dce3ef;border-radius:12px;padding:0.7rem 1rem 0.7rem 2.8rem;">
+                    <i class="fas fa-hashtag" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:#6c7a8a;"></i>
+                    <input type="text" id="nomorSurat" disabled style="width:100%;border:none;background:transparent;font-size:0.95rem;outline:none;color:#6c7a8a;">
+                </div>
+                <span style="font-size:0.75rem;color:#6c7a8a;">Nomor akan digenerate otomatis</span>
+            </div>
+
+            <div>
+                <label style="font-weight:600;font-size:0.85rem;"><i class="fas fa-stamp"></i> No. Disposisi</label>
+                <div style="position:relative;background:#f0f4fe;border:2px solid #dce3ef;border-radius:12px;padding:0.7rem 1rem 0.7rem 2.8rem;">
+                    <i class="fas fa-stamp" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:#6c7a8a;"></i>
+                    <input type="text" id="nomorDisposisi" disabled style="width:100%;border:none;background:transparent;font-size:0.95rem;outline:none;color:#6c7a8a;">
+                </div>
+                <span style="font-size:0.75rem;color:#6c7a8a;">Urut otomatis per tahun</span>
+            </div>
+            
+            <div>
+                <label style="font-weight:600;font-size:0.85rem;"><i class="fas fa-calendar-alt"></i> Tanggal Surat <span style="color:#f5576c;">*</span></label>
+                <div style="position:relative;background:#f8faff;border:2px solid #e9edf4;border-radius:12px;padding:0.7rem 1rem 0.7rem 2.8rem;">
+                    <i class="fas fa-calendar-alt" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:#6c7a8a;"></i>
+                    <input type="date" id="tanggalSurat" style="width:100%;border:none;background:transparent;font-size:0.95rem;outline:none;" required>
+                </div>
+            </div>
+            
+            <div>
+                <label style="font-weight:600;font-size:0.85rem;"><i class="fas fa-flag"></i> Status</label>
+                <div style="position:relative;background:#f8faff;border:2px solid #e9edf4;border-radius:12px;padding:0.7rem 1rem 0.7rem 2.8rem;">
+                    <i class="fas fa-flag" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:#6c7a8a;"></i>
+                    <select id="statusSurat" style="width:100%;border:none;background:transparent;font-size:0.95rem;outline:none;">
+                        <option value="belum dibaca">Belum Dibaca</option>
+                        <option value="sudah dibaca">Sudah Dibaca</option>
+                    </select>
+                </div>
+            </div>
+            
+
+            <div>
+                <label style="font-weight:600;font-size:0.85rem;"><i class="fas fa-layer-group"></i> Tipe Surat (Wilayah) <span style="color:#f5576c;">*</span></label>
+                <div style="position:relative;background:#f8faff;border:2px solid #e9edf4;border-radius:12px;padding:0.7rem 1rem 0.7rem 2.8rem;">
+                    <i class="fas fa-layer-group" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:#6c7a8a;"></i>
+                    <select id="tipeSurat" style="width:100%;border:none;background:transparent;font-size:0.95rem;outline:none;"><option value="A">Tipe A - Provinsi</option><option value="B">Tipe B - Kota</option><option value="C" selected>Tipe C - Lokal</option></select>
+                </div>
+            </div>
+            <div style="grid-column:1/-1;">
+                <label style="font-weight:600;font-size:0.85rem;"><i class="fas fa-building"></i> Pengirim <span style="color:#f5576c;">*</span></label>
+                <div style="position:relative;background:#f8faff;border:2px solid #e9edf4;border-radius:12px;padding:0.7rem 1rem 0.7rem 2.8rem;">
+                    <i class="fas fa-building" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:#6c7a8a;"></i>
+                    <input type="text" id="pengirimSurat" placeholder="Nama instansi/perusahaan" style="width:100%;border:none;background:transparent;font-size:0.95rem;outline:none;" required>
+                </div>
+            </div>
+            
+            <div style="grid-column:1/-1;">
+                <label style="font-weight:600;font-size:0.85rem;"><i class="fas fa-tag"></i> Perihal <span style="color:#f5576c;">*</span></label>
+                <div style="position:relative;background:#f8faff;border:2px solid #e9edf4;border-radius:12px;padding:0.7rem 1rem 0.7rem 2.8rem;">
+                    <i class="fas fa-tag" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:#6c7a8a;"></i>
+                    <input type="text" id="perihalSurat" placeholder="Perihal surat" style="width:100%;border:none;background:transparent;font-size:0.95rem;outline:none;" required>
+                </div>
+            </div>
+            
+            <div style="grid-column:1/-1;">
+                <label style="font-weight:600;font-size:0.85rem;"><i class="fas fa-align-left"></i> Isi Surat</label>
+                <div style="position:relative;background:#f8faff;border:2px solid #e9edf4;border-radius:12px;padding:0.7rem 1rem 0.7rem 2.8rem;">
+                    <i class="fas fa-align-left" style="position:absolute;left:1rem;top:1.2rem;color:#6c7a8a;"></i>
+                    <textarea id="isiSurat" rows="4" placeholder="Tulis isi surat di sini..." style="width:100%;border:none;background:transparent;font-size:0.95rem;outline:none;resize:vertical;font-family:inherit;"></textarea>
+                </div>
+            </div>
+            
+            <div style="grid-column:1/-1;">
+                <label style="font-weight:600;font-size:0.85rem;"><i class="fas fa-users"></i> Tujuan</label>
+                <div style="position:relative;background:#f8faff;border:2px solid #e9edf4;border-radius:12px;padding:0.7rem 1rem 0.7rem 2.8rem;">
+                    <i class="fas fa-users" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:#6c7a8a;"></i>
+                    <input type="text" id="tujuanSurat" placeholder="Kepada (opsional)" style="width:100%;border:none;background:transparent;font-size:0.95rem;outline:none;">
+                </div>
+            </div>
+
+            <div>
+                <label style="font-weight:600;font-size:0.85rem;"><i class="fas fa-box-archive"></i> Kode Arsip</label>
+                <div style="position:relative;background:#f8faff;border:2px solid #e9edf4;border-radius:12px;padding:0.7rem 1rem 0.7rem 2.8rem;">
+                    <i class="fas fa-box-archive" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:#6c7a8a;"></i>
+                    <input type="text" id="kodeArsipSurat" placeholder="Contoh: ARS-2026-001 (opsional)" style="width:100%;border:none;background:transparent;font-size:0.95rem;outline:none;">
+                </div>
+            </div>
+            <div>
+                <label style="font-weight:600;font-size:0.85rem;"><i class="fas fa-location-dot"></i> Lokasi Simpan</label>
+                <div style="position:relative;background:#f8faff;border:2px solid #e9edf4;border-radius:12px;padding:0.7rem 1rem 0.7rem 2.8rem;">
+                    <i class="fas fa-location-dot" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:#6c7a8a;"></i>
+                    <input type="text" id="lokasiArsipSurat" placeholder="Rak / lemari / map (opsional)" style="width:100%;border:none;background:transparent;font-size:0.95rem;outline:none;">
+                </div>
+            </div>
+        </div>
+
+        <div style="display:flex;gap:1rem;justify-content:flex-end;margin-top:2rem;padding-top:2rem;border-top:2px solid #f0f4fe;">
+            <button type="button" class="btn btn-secondary" onclick="navigateTo('incoming')"><i class="fas fa-times"></i> Batal</button>
+            <button type="reset" class="btn btn-secondary"><i class="fas fa-undo"></i> Reset</button>
+            <button type="button" class="btn btn-primary" id="btnKirimSurat" style="background:linear-gradient(135deg,#43e97b,#38f9d7);"><i class="fas fa-paper-plane"></i> Kirim Surat</button>
+        </div>
+    </form>
+</div>
+
+<script>
+function initSuratBaru() {
+    console.log('Init Surat Baru');
+    
+    const tanggalInput = document.getElementById('tanggalSurat');
+    if (tanggalInput) {
+        tanggalInput.value = new Date().toISOString().split('T')[0];
+    }
+    
+    const nomorInput = document.getElementById('nomorSurat');
+    if (nomorInput) {
+        nomorInput.value = generateNomorSurat();
+    }
+    if (tanggalInput) tanggalInput.onchange = updateDisposisiPreview;
+    updateDisposisiPreview();
+    
+    const kirimBtn = document.getElementById('btnKirimSurat');
+    if (kirimBtn) {
+        kirimBtn.onclick = function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            submitSuratBaru();
+        };
+    }
+}
+
+function updateDisposisiPreview() {
+    const el = document.getElementById('nomorDisposisi');
+    if (!el) return;
+    const tgl = document.getElementById('tanggalSurat')?.value || new Date().toISOString().split('T')[0];
+    const year = new Date(tgl).getFullYear();
+    const nomorEl = document.getElementById('nomorSurat');
+    if (nomorEl) nomorEl.value = generateNomorSurat(tgl);
+    el.value = formatDisposisi({ disposisiSeq: nextDisposisiSeq(getMailData(), year), disposisiYear: year });
+}
+
+function submitSuratBaru() {
+    const pengirim = document.getElementById('pengirimSurat')?.value?.trim() || '';
+    const perihal = document.getElementById('perihalSurat')?.value?.trim() || '';
+    const tanggal = document.getElementById('tanggalSurat')?.value || '';
+    const status = document.getElementById('statusSurat')?.value || 'belum dibaca';
+    const isi = document.getElementById('isiSurat')?.value?.trim() || '';
+    const tujuan = document.getElementById('tujuanSurat')?.value?.trim() || '';
+    const tipe = document.getElementById('tipeSurat')?.value || 'C';
+    const kodeArsip = document.getElementById('kodeArsipSurat')?.value?.trim() || '';
+    const lokasiArsip = document.getElementById('lokasiArsipSurat')?.value?.trim() || '';
+    
+    if (!pengirim) {
+        showToast('Harap isi pengirim!', 'error');
+        document.getElementById('pengirimSurat').style.borderColor = '#f5576c';
+        return;
+    }
+    
+    if (!perihal) {
+        showToast('Harap isi perihal!', 'error');
+        document.getElementById('perihalSurat').style.borderColor = '#f5576c';
+        return;
+    }
+    
+    const saved = addMail({
+        tanggal: tanggal, pengirim: pengirim, perihal: perihal, status: status,
+        isi: isi, tujuan: tujuan, tipe: tipe, kodeArsip: kodeArsip, lokasiArsip: lokasiArsip
+    });
+    
+    showToast('✅ Surat dibuat · ' + formatDisposisi(saved), 'success');
+    
+    document.getElementById('newMailForm').reset();
+    const tanggalInput = document.getElementById('tanggalSurat');
+    if (tanggalInput) tanggalInput.value = new Date().toISOString().split('T')[0];
+    const nomorInput = document.getElementById('nomorSurat');
+    updateDisposisiPreview();
+    
+    setTimeout(() => navigateTo('incoming'), 1500);
+}
+
+// Auto init jika halaman dimuat langsung
+if (document.getElementById('nomorSurat')) {
+    initSuratBaru();
+}
+</script>

@@ -1,0 +1,136 @@
+<!-- ===== SURAT MASUK ===== -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon" style="background:linear-gradient(135deg,#667eea,#764ba2);"><i class="fas fa-envelope"></i></div>
+        <div class="stat-info">
+            <span class="stat-label">Total Surat</span>
+            <span class="stat-value" id="totalMailStat">0</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background:linear-gradient(135deg,#f093fb,#f5576c);"><i class="fas fa-envelope-open"></i></div>
+        <div class="stat-info">
+            <span class="stat-label">Belum Dibaca</span>
+            <span class="stat-value" id="unreadMailStat">0</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background:linear-gradient(135deg,#43e97b,#38f9d7);"><i class="fas fa-check-circle"></i></div>
+        <div class="stat-info">
+            <span class="stat-label">Sudah TTD</span>
+            <span class="stat-value" id="ttdMailStat">0</span>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background:linear-gradient(135deg,#4facfe,#00f2fe);"><i class="fas fa-flag-checkered"></i></div>
+        <div class="stat-info">
+            <span class="stat-label">Selesai</span>
+            <span class="stat-value" id="selesaiMailStat">0</span>
+        </div>
+    </div>
+</div>
+
+<div style="display:flex;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap;align-items:center;">
+    <div style="flex:1;min-width:200px;position:relative;">
+        <i class="fas fa-search" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:#6c7a8a;"></i>
+        <input type="text" class="form-control" id="searchMail" placeholder="Cari nomor, disposisi, pengirim, perihal, kode arsip..." style="padding-left:2.8rem;" oninput="searchIncomingMail(this.value)">
+    </div>
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <button class="btn btn-secondary" onclick="filterMail('all')" id="filterAll">Semua</button>
+        <button class="btn btn-secondary" onclick="filterMail('belum')" id="filterBelum">Belum Dibaca</button>
+        <button class="btn btn-secondary" onclick="filterMail('ttd')" id="filterTtd">Sudah TTD</button>
+        <button class="btn btn-success" onclick="filterMail('selesai')" id="filterSelesai">Selesai</button>
+    </div>
+    <select class="form-control" id="tahunFilter" onchange="setTahunFilter(this.value)" style="width:auto;min-width:130px;"></select>
+    <select class="form-control" id="tipeFilter" onchange="setTipeFilter(this.value)" style="width:auto;min-width:150px;"></select>
+    <button class="btn btn-primary" onclick="navigateTo('surat-baru')"><i class="fas fa-plus-circle"></i> Surat Baru</button>
+</div>
+
+<div class="card" style="padding:0;overflow:hidden;">
+    <div class="table-responsive">
+        <table class="table-modern">
+            <thead>
+                <tr>
+                    <th style="width:50px;">No</th>
+                    <th>No. Disposisi</th>
+                    <th>Nomor Surat</th>
+                    <th>Tanggal</th>
+                    <th>Pengirim</th>
+                    <th>Perihal</th>
+                    <th>Tipe</th>
+                    <th>Kode Arsip</th>
+                    <th>Status</th>
+                    <th>TTD</th>
+                    <th style="width:200px;">Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="incomingMailList">
+                <tr><td colspan="11" class="empty-state"><i class="fas fa-inbox"></i><p>Tidak ada surat masuk</p></td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+/* Status Badge Baru */
+.status-badge.selesai {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-badge.ttd {
+    background: #cce5ff;
+    color: #004085;
+}
+
+/* Tombol Aksi */
+.btn-ttd {
+    background: linear-gradient(135deg, #43e97b, #38f9d7);
+    color: #1e2f44;
+}
+.btn-ttd:hover { transform: scale(1.05); }
+
+.btn-selesai {
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    color: white;
+}
+.btn-selesai:hover { transform: scale(1.05); }
+
+.btn-batal-ttd {
+    background: #fff3cd;
+    color: #856404;
+}
+.btn-batal-ttd:hover { background: #ffc107; }
+
+.btn-batal-selesai {
+    background: #f8d7da;
+    color: #721c24;
+}
+.btn-batal-selesai:hover { background: #f5576c; color: white; }
+
+/* TTD Indicator */
+.ttd-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+.ttd-indicator.done { background: #d4edda; color: #155724; }
+.ttd-indicator.pending { background: #fff3cd; color: #856404; }
+.ttd-indicator.canceled { background: #f8d7da; color: #721c24; }
+
+.selesai-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+.selesai-indicator.done { background: #d4edda; color: #155724; }
+.selesai-indicator.pending { background: #e9edf4; color: #6c7a8a; }
+</style>

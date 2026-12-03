@@ -1,0 +1,31 @@
+<div class="card" style="margin-bottom:1.5rem;">
+    <div class="card-title"><i class="fas fa-history"></i> Catatan Riwayat Disposisi</div>
+    <p style="color:var(--text-secondary);font-size:0.9rem;">Rekam jejak seluruh proses surat: dibuat, ditandatangani/didisposisikan, selesai, diarsipkan, dikembalikan, hingga dihapus. Riwayat tetap tersimpan walaupun surat sudah dihapus.</p>
+</div>
+
+<div style="display:flex;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap;align-items:center;">
+    <div style="flex:1;min-width:200px;position:relative;">
+        <i class="fas fa-search" style="position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:#6c7a8a;"></i>
+        <input type="text" class="form-control" id="searchRiwayat" placeholder="Cari nomor surat, disposisi, aksi, keterangan..." style="padding-left:2.8rem;" oninput="renderRiwayat()">
+    </div>
+    <select class="form-control" id="tahunRiwayat" onchange="setTahunRiwayat(this.value)" style="width:auto;min-width:130px;"></select>
+    <select class="form-control" id="aksiRiwayat" onchange="renderRiwayat()" style="width:auto;min-width:170px;"></select>
+</div>
+
+<div class="card" style="padding:0;overflow:hidden;">
+    <div class="table-responsive">
+        <table class="table-modern">
+            <thead>
+                <tr>
+                    <th>Waktu</th>
+                    <th>Aksi</th>
+                    <th>No. Disposisi</th>
+                    <th>Nomor Surat</th>
+                    <th>Keterangan</th>
+                    <th>Oleh</th>
+                </tr>
+            </thead>
+            <tbody id="riwayatList"></tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,46 @@
+/* Tablet */
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+        width: 280px;
+    }
+    .sidebar.open { transform: translateX(0); }
+    .sidebar-toggle { display: block; }
+    .mobile-menu-btn { display: block; }
+    .main-content { margin-left: 0; }
+    .topbar { padding: 0.8rem 1.2rem; }
+    .page-content { padding: 1.2rem; }
+    .stats-grid { grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    .stat-card { padding: 1rem; }
+    .stat-value { font-size: 1.2rem; }
+    .modal-container { width: 95%; }
+    .modal-content { padding: 1.5rem; }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .sidebar { width: 100%; max-width: 320px; }
+    .topbar-left h2 { font-size: 1rem; }
+    .page-content { padding: 0.8rem; }
+    .stats-grid { grid-template-columns: 1fr; gap: 0.6rem; }
+    .stat-card { padding: 0.8rem 1rem; }
+    .stat-icon { width: 40px; height: 40px; font-size: 1rem; }
+    .stat-value { font-size: 1.1rem; }
+    .card { padding: 1rem; }
+    .modal-content { padding: 1.2rem; }
+    .toast { bottom: 15px; right: 15px; left: 15px; max-width: none; font-size: 0.85rem; padding: 12px 18px; }
+}
+
+/* Very Small */
+@media (max-width: 360px) {
+    .topbar { padding: 0.6rem 0.8rem; }
+    .page-content { padding: 0.5rem; }
+    .stat-card { padding: 0.6rem 0.8rem; }
+    .stat-icon { width: 32px; height: 32px; font-size: 0.8rem; }
+}
+
+/* Form Surat Baru: satu kolom di layar kecil */
+@media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr !important; gap: 1rem !important; }
+    .form-container-premium { padding: 1.2rem !important; }
+}

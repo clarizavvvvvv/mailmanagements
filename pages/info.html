@@ -1,0 +1,43 @@
+<div class="card" style="margin-bottom:1.5rem;">
+    <div style="display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;">
+        <div style="width:64px;height:64px;background:var(--primary-gradient);border-radius:18px;display:flex;align-items:center;justify-content:center;color:white;font-size:1.8rem;"><i class="fas fa-envelope"></i></div>
+        <div>
+            <h2 style="font-size:1.4rem;" id="infoNama">MailFlow</h2>
+            <p style="color:var(--text-secondary);" id="infoFull"></p>
+            <p style="font-size:0.8rem;color:var(--text-secondary);" id="infoVersi"></p>
+        </div>
+    </div>
+    <p style="margin-top:1rem;font-size:0.92rem;line-height:1.6;">Aplikasi untuk mencatat surat masuk, memprosesnya melalui tanda tangan/disposisi dan penandaan selesai, lalu mengarsipkannya lengkap dengan kode arsip dan lokasi penyimpanan fisik.</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card"><div class="stat-icon" style="background:linear-gradient(135deg,#667eea,#764ba2);"><i class="fas fa-inbox"></i></div><div class="stat-info"><span class="stat-label">Surat Masuk</span><span class="stat-value" id="infoMasuk">0</span></div></div>
+    <div class="stat-card"><div class="stat-icon" style="background:linear-gradient(135deg,#43e97b,#38f9d7);"><i class="fas fa-archive"></i></div><div class="stat-info"><span class="stat-label">Arsip</span><span class="stat-value" id="infoArsip">0</span></div></div>
+    <div class="stat-card"><div class="stat-icon" style="background:linear-gradient(135deg,#f093fb,#f5576c);"><i class="fas fa-history"></i></div><div class="stat-info"><span class="stat-label">Catatan Riwayat</span><span class="stat-value" id="infoLog">0</span></div></div>
+    <div class="stat-card"><div class="stat-icon" style="background:linear-gradient(135deg,#4facfe,#00f2fe);"><i class="fas fa-database"></i></div><div class="stat-info"><span class="stat-label">Ukuran Data</span><span class="stat-value" id="infoSize" style="font-size:1rem;">0</span></div></div>
+</div>
+
+<div class="card" style="margin-bottom:1.5rem;">
+    <div class="card-title"><i class="fas fa-list-check"></i> Fitur Utama</div>
+    <ul class="info-list">
+        <li><strong>Tipe surat berdasarkan cakupan wilayah</strong> - Tipe A (Provinsi), Tipe B (Kota), Tipe C (Lokal).</li>
+        <li><strong>Nomor urut disposisi</strong> - setiap surat otomatis mendapat kode, misalnya <code>DSP-0001/2026</code>, berurutan per tahun.</li>
+        <li><strong>Pencarian surat</strong> - cari berdasarkan nomor surat, nomor disposisi, pengirim/instansi, perihal, tujuan, kode arsip, lokasi, atau tipe.</li>
+        <li><strong>Kode arsip & lokasi simpan</strong> - menunjukkan rak/lemari tempat surat fisik disimpan.</li>
+        <li><strong>Riwayat disposisi</strong> - rekam jejak seluruh proses setiap surat.</li>
+        <li><strong>Rekap & cetak tahunan</strong> - cetak rekap disposisi per tahun dan rentang nomor, serta lembar disposisi per surat.</li>
+    </ul>
+</div>
+
+<div class="card" style="margin-bottom:1.5rem;">
+    <div class="card-title"><i class="fas fa-layer-group"></i> Tipe Surat</div>
+    <div id="infoTipe" style="display:flex;gap:0.6rem;flex-wrap:wrap;"></div>
+</div>
+
+<div class="card">
+    <div class="card-title"><i class="fas fa-circle-info"></i> Catatan</div>
+    <ul class="info-list">
+        <li>Data disimpan di penyimpanan browser (localStorage) pada perangkat ini. Menghapus data situs/browser akan menghapus data aplikasi.</li>
+        <li>Untuk mencetak, gunakan tombol Cetak; pada ponsel pilih "Simpan sebagai PDF" lalu cetak dari berkas tersebut.</li>
+    </ul>
+</div>
